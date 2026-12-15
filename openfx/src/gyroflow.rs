@@ -230,14 +230,14 @@ impl Execute for GyroflowPlugin {
                 let src_frame = in_args.get_src_frame().ok();
 
                 if !has_gyro {
-                    instance_data.plugin.set_status(&mut instance_data.params, "No gyro data in this file", "This file has no motion data (a transcode or an export of the original, or a camera without gyro). Use the original camera file, or open it in Gyroflow to load the motion data from another file.", false);
+                    instance_data.plugin.set_status(&mut instance_data.params, "此文件没有陀螺仪数据", "此文件没有运动数据（可能是转码/导出的副本，或相机本身没有陀螺仪）。请使用原始相机文件，或在 Gyroflow 中打开以从其他文件加载运动数据。", false);
                 } else if (src_fps - fps).abs() > 0.01 && src_frame.is_none() {
-                    let status = format!("Timeline fps mismatch! ({fps:.3} clip, {src_fps:.3} timeline)");
-                    instance_data.plugin.set_status(&mut instance_data.params, &status, "Timeline frame rate doesn't match the clip frame rate! Use the plugin in Fusion instead", false);
+                    let status = format!("时间线帧率不匹配！（素材 {fps:.3}，时间线 {src_fps:.3}）");
+                    instance_data.plugin.set_status(&mut instance_data.params, &status, "时间线帧率与素材帧率不一致！请在 Fusion 中使用本插件", false);
                 } else if !has_accurate_timestamps && !has_offsets {
-                    instance_data.plugin.set_status(&mut instance_data.params, "Not synced. Open in Gyroflow", "Gyro data is not synced with the video, open the video in Gyroflow and add sync points (eg. by doing autosync)", false);
+                    instance_data.plugin.set_status(&mut instance_data.params, "未同步。请在 Gyroflow 中打开", "陀螺仪数据未与视频同步。请在 Gyroflow 中打开该视频并添加同步点（例如使用自动同步）", false);
                 } else {
-                    instance_data.plugin.set_status(&mut instance_data.params, "OK", "OK", true);
+                    instance_data.plugin.set_status(&mut instance_data.params, "正常", "正常", true);
                 }
 
                 let mut time = time;
