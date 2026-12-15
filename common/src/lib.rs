@@ -374,9 +374,9 @@ impl GyroflowPluginBase {
             };
             log::error!("Unable to start Gyroflow ({location:?}, {project}): {error}");
             if location.is_none() {
-                rfd::MessageDialog::new().set_description("Unable to find Gyroflow app path. Make sure to run Gyroflow app at least once and that version is at least v1.6.0").show();
+                rfd::MessageDialog::new().set_description("找不到 Gyroflow 应用路径。请至少先运行一次 Gyroflow 应用，且版本不低于 v1.6.0").show();
                 } else {
-                rfd::MessageDialog::new().set_description(format!("Unable to start Gyroflow: {error}")).show();
+                rfd::MessageDialog::new().set_description(format!("无法启动 Gyroflow：{error}")).show();
                 }
         } else {
             if let Some(v) = Self::get_gyroflow_location() {
@@ -402,12 +402,12 @@ impl GyroflowPluginBase {
                             }
                         };
                         if let Err(e) = result {
-                            rfd::MessageDialog::new().set_description(format!("Unable to start Gyroflow: {e:?}")).show();
+                            rfd::MessageDialog::new().set_description(format!("无法启动 Gyroflow：{e:?}")).show();
                         }
                     }
                 }
             } else {
-                rfd::MessageDialog::new().set_description("Unable to find Gyroflow app path. Make sure to run Gyroflow app at least once and that version is at least v1.6.0").show();
+                rfd::MessageDialog::new().set_description("找不到 Gyroflow 应用路径。请至少先运行一次 Gyroflow 应用，且版本不低于 v1.6.0").show();
             }
         }
     }
@@ -419,54 +419,54 @@ impl GyroflowPluginBase {
             ParameterType::HiddenString { id: "ProjectData" },
             ParameterType::HiddenString { id: "EmbeddedLensProfile" },
             ParameterType::HiddenString { id: "EmbeddedPreset" },
-            ParameterType::Group { id: "ProjectGroup", label: "Gyroflow project", opened: true, parameters: vec![
-                ParameterType::Text    { id: "Status",            label: "Status",                   hint: "Status" },
-                ParameterType::Button  { id: "LoadCurrent",       label: "Load for current file",    hint: "Try to load project file for current video file, or try to stabilize that video file directly" },
-                ParameterType::Button  { id: "Browse",            label: "Browse",                   hint: "Browse for the Gyroflow project file" },
-                ParameterType::Button  { id: "LoadLens",          label: "Load preset/lens profile", hint: "Browse for the lens profile or a preset" },
-                ParameterType::Button  { id: "OpenGyroflow",      label: "Open Gyroflow",            hint: "Open project in Gyroflow" },
-                ParameterType::Button  { id: "ReloadProject",     label: "Reload project",           hint: "Reload currently loaded project" },
-                ParameterType::Button  { id: "OpenRecentProject", label: "Last saved project",       hint: "Load most recently saved project in the Gyroflow app" },
+            ParameterType::Group { id: "ProjectGroup", label: "Gyroflow 工程", opened: true, parameters: vec![
+                ParameterType::Text    { id: "Status",            label: "状态",                   hint: "状态" },
+                ParameterType::Button  { id: "LoadCurrent",       label: "为当前文件加载",    hint: "尝试为当前视频文件加载工程文件，或直接对该视频文件进行稳定处理" },
+                ParameterType::Button  { id: "Browse",            label: "浏览",                   hint: "浏览并选择 Gyroflow 工程文件" },
+                ParameterType::Button  { id: "LoadLens",          label: "加载预设/镜头配置", hint: "浏览并选择镜头配置或预设" },
+                ParameterType::Button  { id: "OpenGyroflow",      label: "打开 Gyroflow",            hint: "在 Gyroflow 中打开工程" },
+                ParameterType::Button  { id: "ReloadProject",     label: "重新加载工程",           hint: "重新加载当前已加载的工程" },
+                ParameterType::Button  { id: "OpenRecentProject", label: "上次保存的工程",       hint: "加载最近在 Gyroflow 应用中保存的工程" },
             ] },
-            ParameterType::Group { id: "AdjustGroup", label: "Adjust parameters", opened: true, parameters: vec![
-                ParameterType::Slider   { id: "Smoothness",             label: "Smoothness",           hint: "Smoothness",                   min: 1.0,    max: 300.0, default: 50.0 },
-                ParameterType::Slider   { id: "ZoomLimit",              label: "Zoom limit",           hint: "Zoom limit",                   min: 51.0,   max: 300.0, default: 130.0 },
-                ParameterType::Slider   { id: "LensCorrectionStrength", label: "Lens correction",      hint: "Lens correction",              min: 0.0,    max: 100.0, default: 100.0 },
-                ParameterType::Slider   { id: "HorizonLockAmount",      label: "Horizon lock",         hint: "Horizon lock amount",          min: 0.0,    max: 100.0, default: 0.0 },
-                ParameterType::Slider   { id: "HorizonLockRoll",        label: "Horizon roll",         hint: "Horizon lock roll adjustment", min: -100.0, max: 100.0, default: 0.0 },
+            ParameterType::Group { id: "AdjustGroup", label: "参数调整", opened: true, parameters: vec![
+                ParameterType::Slider   { id: "Smoothness",             label: "平滑度",           hint: "平滑度",                   min: 1.0,    max: 300.0, default: 50.0 },
+                ParameterType::Slider   { id: "ZoomLimit",              label: "缩放限制",           hint: "缩放限制",                   min: 51.0,   max: 300.0, default: 130.0 },
+                ParameterType::Slider   { id: "LensCorrectionStrength", label: "镜头校正",      hint: "镜头校正",              min: 0.0,    max: 100.0, default: 100.0 },
+                ParameterType::Slider   { id: "HorizonLockAmount",      label: "地平线锁定",         hint: "地平线锁定强度",          min: 0.0,    max: 100.0, default: 0.0 },
+                ParameterType::Slider   { id: "HorizonLockRoll",        label: "地平线滚转",         hint: "地平线锁定滚转调整", min: -100.0, max: 100.0, default: 0.0 },
                 //ParameterType::Slider   { id: "PositionX",              label: "Position offset X",    hint: "Position offset X",            min: -100.0, max: 100.0, default: 0.0 },
                 //ParameterType::Slider   { id: "PositionY",              label: "Position offset Y",    hint: "Position offset Y",            min: -100.0, max: 100.0, default: 0.0 },
-                ParameterType::Slider   { id: "AdditionalPitch",        label: "Additional pitch",     hint: "Additional pitch rotation",    min: -180.0, max: 180.0, default: 0.0 },
-                ParameterType::Slider   { id: "AdditionalYaw",          label: "Additional yaw",       hint: "Additional yaw rotation",      min: -180.0, max: 180.0, default: 0.0 },
-                ParameterType::Slider   { id: "Rotation",               label: "Video rotation",       hint: "Video rotation",               min: -360.0, max: 360.0, default: 0.0 },
-                ParameterType::Slider   { id: "InputRotation",          label: "Input rotation",       hint: "Input rotation",               min: -360.0, max: 360.0, default: 0.0 },
-                ParameterType::Slider   { id: "Fov",                    label: "FOV",                  hint: "FOV",                          min: 0.1,    max: 3.0,   default: 1.0 },
-                ParameterType::Slider   { id: "VideoSpeed",             label: "Video speed",          hint: "Use this slider to change video speed or keyframe it, instead of built-in speed changes in the editor", min: 0.0001, max: 1000.0, default: 100.0 },
-                ParameterType::Checkbox { id: "DisableStretch",         label: "Disable Gyroflow's stretch", hint: "If you used Input stretch in the lens profile in Gyroflow, and you de-stretched the video separately in your editor (by setting anamorphic squeeze factor), check this to disable Gyroflow's internal stretching.", default: false },
-                ParameterType::Select   { id: "IntegrationMethod",      label: "Integration method",   hint: "IMU integration method", options: vec!["None", "Complementary", "VQF", "Simple gyro", "Simple gyro + accel", "Mahony", "Madgwick"], default: "VQF" },
-                ParameterType::Button   { id: "SaveDefault",            label: "Save as default",      hint: "Save the current smoothness, zoom limit, lens correction, horizon lock and FOV as the defaults for every newly loaded clip (lens_profiles/default.gyroflow)" },
+                ParameterType::Slider   { id: "AdditionalPitch",        label: "额外俯仰",     hint: "额外俯仰旋转",    min: -180.0, max: 180.0, default: 0.0 },
+                ParameterType::Slider   { id: "AdditionalYaw",          label: "额外偏航",       hint: "额外偏航旋转",      min: -180.0, max: 180.0, default: 0.0 },
+                ParameterType::Slider   { id: "Rotation",               label: "视频旋转",       hint: "视频旋转",               min: -360.0, max: 360.0, default: 0.0 },
+                ParameterType::Slider   { id: "InputRotation",          label: "输入旋转",       hint: "输入旋转",               min: -360.0, max: 360.0, default: 0.0 },
+                ParameterType::Slider   { id: "Fov",                    label: "视场角 (FOV)",                  hint: "视场角 (FOV)",                          min: 0.1,    max: 3.0,   default: 1.0 },
+                ParameterType::Slider   { id: "VideoSpeed",             label: "视频速度",          hint: "使用此滑块调整视频速度或为其设置关键帧，而不是使用编辑器内置的速度调整", min: 0.0001, max: 1000.0, default: 100.0 },
+                ParameterType::Checkbox { id: "DisableStretch",         label: "禁用 Gyroflow 拉伸", hint: "如果你在 Gyroflow 的镜头配置中使用了输入拉伸，并在编辑器中单独去拉伸（通过设置变形压缩比例），请勾选此项以禁用 Gyroflow 的内部拉伸。", default: false },
+                ParameterType::Select   { id: "IntegrationMethod",      label: "积分方法",   hint: "IMU 积分方法", options: vec!["无", "互补滤波", "VQF", "简单陀螺仪", "简单陀螺仪 + 加速度计", "Mahony", "Madgwick"], default: "VQF" },
+                ParameterType::Button   { id: "SaveDefault",            label: "保存为默认",      hint: "将当前的平滑度、缩放限制、镜头校正、地平线锁定和 FOV 保存为每个新加载素材的默认值 (lens_profiles/default.gyroflow)" },
                 //ParameterType::Slider   { id: "FusionStartFrame",       label: "Fusion Start Frame",   hint: "Fusion Start Frame (from Project Settings)", min: 0.0, max: 100000.0, default: 0.0 },
             ] },
-            ParameterType::Group { id: "KeyframesGroup", label: "Keyframes", opened: false, parameters: vec![
-                ParameterType::Checkbox { id: "UseGyroflowsKeyframes", label: "Use Gyroflow's keyframes", hint: "Use internal Gyroflow's keyframes, instead of the editor ones.", default: false },
-                ParameterType::Checkbox { id: "StabilizationSpeedRamp",label: "Adjust stabilization to speed", hint: "When you speed ramp the clip, let Gyroflow adjust the stabilization amount to the video speed.", default: true },
-                ParameterType::Button   { id: "RecalculateKeyframes",  label: "Recalculate keyframes",         hint: "Recalculate keyframes after adjusting the splines (in Fusion mode)" },
-                ParameterType::Button   { id: "CreateCamera",  label: "Create camera", hint: "Create camera layer" },
+            ParameterType::Group { id: "KeyframesGroup", label: "关键帧", opened: false, parameters: vec![
+                ParameterType::Checkbox { id: "UseGyroflowsKeyframes", label: "使用 Gyroflow 的关键帧", hint: "使用 Gyroflow 内部关键帧，而不是编辑器关键帧。", default: false },
+                ParameterType::Checkbox { id: "StabilizationSpeedRamp",label: "根据速度调整稳定强度", hint: "对素材做速度斜坡时，让 Gyroflow 根据视频速度调整稳定强度。", default: true },
+                ParameterType::Button   { id: "RecalculateKeyframes",  label: "重新计算关键帧",         hint: "在调整曲线后重新计算关键帧（Fusion 模式）" },
+                ParameterType::Button   { id: "CreateCamera",  label: "创建摄像机", hint: "创建摄像机图层" },
             ] },
-            ParameterType::Group { id: "OutputSizeGroup", label: "Output size", opened: false, parameters: vec![
-                ParameterType::Slider   { id: "OutputWidth",    label: "Width",  hint: "Width",  min: 1.0, max: 16384.0, default: 3840.0 },
-                ParameterType::Slider   { id: "OutputHeight",   label: "Height", hint: "Height", min: 1.0, max: 16384.0, default: 2160.0 },
-                ParameterType::Button   { id: "OutputSizeToTimeline", label: "Fit to timeline", hint: "Set the output size to the timeline dimensions" },
-                ParameterType::Button   { id: "OutputSizeSwap",  label: "Swap", hint: "Swap width and height" },
-                ParameterType::Select   { id: "Interpolation",   label: "Interpolation", hint: "Scaling interpolation method", options: vec!["Lanczos4", "RobidouxSharp", "Bilinear", "Bicubic", "Robidoux", "Mitchell", "CatmullRom"], default: "Lanczos4" },
+            ParameterType::Group { id: "OutputSizeGroup", label: "输出尺寸", opened: false, parameters: vec![
+                ParameterType::Slider   { id: "OutputWidth",    label: "宽度",  hint: "宽度",  min: 1.0, max: 16384.0, default: 3840.0 },
+                ParameterType::Slider   { id: "OutputHeight",   label: "高度", hint: "高度", min: 1.0, max: 16384.0, default: 2160.0 },
+                ParameterType::Button   { id: "OutputSizeToTimeline", label: "适配时间线", hint: "将输出尺寸设为时间线尺寸" },
+                ParameterType::Button   { id: "OutputSizeSwap",  label: "交换", hint: "交换宽度和高度" },
+                ParameterType::Select   { id: "Interpolation",   label: "插值", hint: "缩放插值方法", options: vec!["Lanczos4", "RobidouxSharp", "Bilinear", "Bicubic", "Robidoux", "Mitchell", "CatmullRom"], default: "Lanczos4" },
             ] },
-            ParameterType::Checkbox { id: "ToggleOverview",     label: "Stabilization overview",         hint: "Zooms out the view to see the stabilization results. Disable this before rendering.", default: false },
-            ParameterType::Checkbox { id: "DontDrawOutside",    label: "Don't draw outside source clip", hint: "When clip and timeline aspect ratio don't match, draw the final image inside the source clip, instead of drawing outside it.", default: false },
-            ParameterType::Checkbox { id: "IncludeProjectData", label: "Embed .gyroflow data in plugin", hint: "If you intend to share the project to someone else, the plugin can embed the Gyroflow project data including gyro data inside the video editor project. This way you don't have to share .gyroflow project files. Enabling this option will make the project bigger.", default: false },
-            ParameterType::Group { id: "InfoGroup", label: "Info", opened: true, parameters: vec![
-                ParameterType::Text { id: "LoadedProject",      label: "Loaded project",      hint: "Loaded project or video file" },
-                ParameterType::Text { id: "LoadedPreset",       label: "Loaded preset",       hint: "Loaded preset" },
-                ParameterType::Text { id: "LoadedLens",         label: "Loaded lens profile", hint: "Loaded lens profile" },
+            ParameterType::Checkbox { id: "ToggleOverview",     label: "稳定效果预览",         hint: "缩小视图以查看稳定结果。渲染前请禁用此选项。", default: false },
+            ParameterType::Checkbox { id: "DontDrawOutside",    label: "不绘制到源片段之外", hint: "当片段与时间线的宽高比不一致时，将最终图像绘制在源片段内部，而不是绘制到外部。", default: false },
+            ParameterType::Checkbox { id: "IncludeProjectData", label: "将 .gyroflow 数据嵌入插件", hint: "如果你打算把工程分享给他人，插件可以把 Gyroflow 工程数据（含陀螺仪数据）嵌入视频编辑器工程中。这样你无需分享 .gyroflow 工程文件。启用此选项会使工程变大。", default: false },
+            ParameterType::Group { id: "InfoGroup", label: "信息", opened: true, parameters: vec![
+                ParameterType::Text { id: "LoadedProject",      label: "已加载工程",      hint: "已加载的工程或视频文件" },
+                ParameterType::Text { id: "LoadedPreset",       label: "已加载预设",       hint: "已加载预设" },
+                ParameterType::Text { id: "LoadedLens",         label: "已加载镜头配置", hint: "已加载镜头配置" },
             ] },
         ]
     }
@@ -686,8 +686,8 @@ impl GyroflowPluginBaseInstance {
         let _ = params.set_enabled(Params::OutputHeight, loaded);
         let _ = params.set_enabled(Params::OutputSizeToTimeline, loaded);
         let _ = params.set_enabled(Params::OutputSizeSwap, loaded);
-        let _ = params.set_string(Params::Status, if loaded { "OK" } else { "Project not loaded" });
-        let _ = params.set_label(Params::OpenGyroflow, if loaded { "Open in Gyroflow" } else { "Open Gyroflow" });
+        let _ = params.set_string(Params::Status, if loaded { "正常" } else { "未加载工程" });
+        let _ = params.set_label(Params::OpenGyroflow, if loaded { "在 Gyroflow 中打开" } else { "打开 Gyroflow" });
     }
 
     /// Whether the stabilized image is drawn where the clip is, at its aspect (see `GyroflowPluginBase::render_geometry`):
@@ -750,7 +750,7 @@ impl GyroflowPluginBaseInstance {
             if applies(&d) {
                 if let Err(e) = stab.load_lens_profile(&d) {
                     rfd::MessageDialog::new()
-                        .set_description(&format!("Failed to load lens profile: {e:?}"))
+                        .set_description(&format!("加载镜头配置失败：{e:?}"))
                         .show();
                 }
             }
@@ -771,7 +771,7 @@ impl GyroflowPluginBaseInstance {
                 let mut is_preset = false;
                 if let Err(e) = stab.import_gyroflow_data(d.as_bytes(), true, None, |_|(), Arc::new(AtomicBool::new(false)), &mut is_preset, true) {
                     rfd::MessageDialog::new()
-                        .set_description(&format!("Failed to load preset: {e:?}"))
+                        .set_description(&format!("加载预设失败：{e:?}"))
                         .show();
                 }
             }
@@ -1159,8 +1159,8 @@ impl GyroflowPluginBaseInstance {
                         } else {
                             log::error!("An error occured: {e:?}");
                             self.update_loaded_state(params, false);
-                            params.set_string(Params::Status, "Failed to load file info!")?;
-                            params.set_hint(Params::Status, &format!("Error loading {path}: {e:?}."))?;
+                            params.set_string(Params::Status, "加载文件信息失败！")?;
+                            params.set_hint(Params::Status, &format!("加载 {path} 时出错：{e:?}。"))?;
                             if open_gyroflow_if_no_data {
                                 GyroflowPluginBase::open_gyroflow(params.get_string(Params::ProjectPath).ok().as_deref());
                             }
@@ -1387,7 +1387,7 @@ impl GyroflowPluginBaseInstance {
 
     pub fn browse(current_path: &str) -> String {
         let mut d = rfd::FileDialog::new()
-            .add_filter("Project and video files", &["mp4", "mov", "mxf", "braw", "r3d", "insv", "gyroflow"]);
+            .add_filter("工程与视频文件", &["mp4", "mov", "mxf", "braw", "r3d", "insv", "gyroflow"]);
         if !current_path.is_empty() {
             if let Some(path) = std::path::Path::new(current_path).parent() {
                 d = d.set_directory(path);
@@ -1441,7 +1441,7 @@ impl GyroflowPluginBaseInstance {
             let lens_directory = gyroflow_core::settings::data_dir().join("lens_profiles");
             log::info!("lens directory: {lens_directory:?}");
 
-            let mut d = rfd::FileDialog::new().add_filter("Lens profiles and presets", &["json", "gyroflow"]);
+            let mut d = rfd::FileDialog::new().add_filter("镜头配置与预设", &["json", "gyroflow"]);
             d = d.set_directory(lens_directory);
             if let Some(d) = d.pick_file() {
                 let d = d.display().to_string();
@@ -1507,11 +1507,11 @@ impl GyroflowPluginBaseInstance {
             match result {
                 Ok(path) => {
                     log::info!("Saved default preset to {path:?}");
-                    rfd::MessageDialog::new().set_description(format!("Default settings saved.\nThey will be applied to the next clips loaded.\n\n{}", path.display())).show();
+                    rfd::MessageDialog::new().set_description(format!("默认设置已保存。\n将应用到之后加载的素材。\n\n{}", path.display())).show();
                 },
                 Err(e) => {
                     log::error!("Failed to save default preset: {e:?}");
-                    rfd::MessageDialog::new().set_description(format!("Failed to save default settings: {e}")).show();
+                    rfd::MessageDialog::new().set_description(format!("保存默认设置失败：{e}")).show();
                 }
             }
         }
@@ -1600,11 +1600,11 @@ impl GyroflowPluginBaseInstance {
                 Params::Rotation | Params::InputRotation | Params::VideoSpeed | Params::IntegrationMethod |
                 Params::UseGyroflowsKeyframes | Params::RecalculateKeyframes => {
 
-                    params.set_string(Params::Status, "Calculating...")?;
+                    params.set_string(Params::Status, "计算中…")?;
                     let use_gyroflows_keyframes = params.get_bool(Params::UseGyroflowsKeyframes).unwrap_or_default();
                     self.cache_keyframes(params, use_gyroflows_keyframes, self.num_frames, self.fps.max(1.0));
                     self.recompute_for(params, param, use_gyroflows_keyframes);
-                    params.set_string(Params::Status, "OK")?;
+                    params.set_string(Params::Status, "正常")?;
                 },
                 _ => { }
             }
